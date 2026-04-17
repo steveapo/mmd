@@ -1,0 +1,71 @@
+{
+  "name": "@steveapo/mmd",
+  "version": "1.0.0",
+  "description": "Zero-cloud toolkit for Mermaid diagrams — CLI, local web editor with live preview, and AI chat via Ollama. Convert .mmd files to SVG, PNG, or PDF.",
+  "main": "server.js",
+  "bin": {
+    "mmd": "./bin/mmd.js"
+  },
+  "scripts": {
+    "start": "node esbuild.config.js && node server.js",
+    "build": "node esbuild.config.js",
+    "dev": "node esbuild.config.js --watch",
+    "cli": "node bin/mmd.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "dist/",
+    "rules/",
+    "esbuild.config.js",
+    "server.js",
+    "setup.sh",
+    "setup.ps1",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mermaid",
+    "mermaid-cli",
+    "diagram",
+    "uml",
+    "flowchart",
+    "sequence-diagram",
+    "svg",
+    "png",
+    "pdf",
+    "tui",
+    "cli",
+    "editor",
+    "ollama",
+    "local-llm",
+    "ai",
+    "offline"
+  ],
+  "author": "steveapo",
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/steveapo/mmd.git"
+  },
+  "bugs": {
+    "url": "https://github.com/steveapo/mmd/issues"
+  },
+  "homepage": "https://github.com/steveapo/mmd#readme",
+  "dependencies": {
+    "@clack/prompts": "^1.2.0",
+    "commander": "^14.0.3",
+    "express": "^5.2.1",
+    "mermaid": "^11.13.0",
+    "monaco-editor": "^0.55.1",
+    "open": "^11.0.0",
+    "picocolors": "^1.1.1",
+    "puppeteer": "^24.41.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.27.4"
+  }
+}

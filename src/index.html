@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mermaid Editor</title>
+  <link rel="stylesheet" href="bundle.css">
+</head>
+<body>
+  <!-- Header -->
+  <header id="header">
+    <div class="header-left">
+      <span class="app-title">&#9670; Mermaid Editor</span>
+    </div>
+    <div class="header-right">
+      <span id="ollama-badge" class="ollama-badge hidden" title="Ollama is not running"></span>
+      <button class="dropdown-btn theme-btn" id="theme-btn" title="Toggle light/dark theme">Dark &#9789;</button>
+      <div class="dropdown" id="templates-dropdown">
+        <button class="dropdown-btn" id="templates-btn">Templates &#9662;</button>
+        <div class="dropdown-menu" id="templates-menu"></div>
+      </div>
+      <div class="dropdown" id="export-dropdown">
+        <button class="dropdown-btn" id="export-btn">Export &#9662;</button>
+        <div class="dropdown-menu" id="export-menu">
+          <button class="dropdown-item" data-format="svg">SVG</button>
+          <button class="dropdown-item" data-format="png-hd">PNG (HD)</button>
+          <button class="dropdown-item" data-format="png-4k">PNG (4K)</button>
+          <button class="dropdown-item" data-format="pdf">PDF</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main">
+    <div id="left-column">
+      <!-- Chat pane (top-left) — hidden until Ollama is detected -->
+      <div id="chat-pane" class="hidden">
+        <div id="chat-header">
+          <span class="chat-title">&#9889; AI Chat</span>
+          <select id="chat-model-select" title="Pick a model"></select>
+        </div>
+        <div id="chat-log"></div>
+        <div id="chat-context-row">
+          <label id="chat-context-toggle" title="Include the current editor contents as context for this turn">
+            <input type="checkbox" id="chat-context-checkbox">
+            <span>Include diagram</span>
+            <span id="chat-context-size" class="chat-context-size"></span>
+          </label>
+        </div>
+        <div id="chat-input-row">
+          <textarea id="chat-input" rows="2" placeholder="describe a diagram, or /help for commands…"></textarea>
+          <button id="chat-send-btn" title="Send (Enter)">Send</button>
+        </div>
+      </div>
+      <div id="chat-splitter" class="hidden"></div>
+      <div id="editor-pane"></div>
+    </div>
+    <div id="splitter"></div>
+    <div id="preview-pane">
+      <div id="preview-toolbar">
+        <button id="fit-btn" title="Fit to view">Fit</button>
+        <span id="zoom-label">100%</span>
+      </div>
+      <div id="preview-container">
+        <div id="preview-content"></div>
+      </div>
+      <div id="error-overlay" class="hidden">
+        <span id="error-message"></span>
+      </div>
+    </div>
+  </main>
+
+  <!-- Status Bar -->
+  <footer id="status-bar">
+    <span id="status-valid" class="status-item">&#10003; Valid</span>
+    <span id="status-type" class="status-item">Type: —</span>
+    <span id="status-lines" class="status-item">Lines: 0</span>
+    <span id="status-zoom" class="status-item">Zoom: 100%</span>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden"></div>
+
+  <!-- Monaco AMD loader -->
+  <script src="vs/loader.js"></script>
+  <script>
+    require.config({ paths: { vs: 'vs' } });
+    require(['vs/editor/editor.main'], function(monaco) {
+      window.monaco = monaco;
+      // Load app bundle after Monaco is ready
+      var s = document.createElement('script');
+      s.src = 'bundle.js';
+      document.body.appendChild(s);
+    });
+  </script>
+</body>
+</html>

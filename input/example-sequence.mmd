@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant User
+    participant CLI
+    participant Puppeteer
+    participant Mermaid
+    User->>CLI: mmd --bulk -f svg
+    CLI->>Puppeteer: launch headless browser
+    Puppeteer->>Mermaid: render(code)
+    Mermaid-->>Puppeteer: SVG
+    Puppeteer-->>CLI: buffer
+    CLI-->>User: output/diagram.svg

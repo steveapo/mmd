@@ -1,0 +1,7 @@
+input/
+output/
+.git/
+.github/
+.DS_Store
+*.log
+node_modules/
