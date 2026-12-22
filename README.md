@@ -13,6 +13,8 @@ A zero-cloud toolkit for creating [Mermaid](https://mermaid.js.org) diagrams. Bu
 
 **Part of [@steveapo/opensource-mini-apps](https://github.com/steveapo?tab=repositories)** — a collection of small, self-contained tools.
 
+Made by [Stavros Apostolou](https://apostolou.cv).
+
 ---
 
 ## What you can do
